@@ -1,5 +1,8 @@
 #![no_std]
-#![allow(clippy::needless_doctest_main)]
+#![allow(
+    clippy::needless_doctest_main,
+    reason = "README examples include explicit entry points"
+)]
 #![doc = include_str!("../README.md")]
 
 pub mod constants;

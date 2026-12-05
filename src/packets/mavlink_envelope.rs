@@ -34,7 +34,7 @@ impl MavlinkEnvelope {
         }
         let mut d = Vec::new();
         d.extend_from_slice(data)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             total_chunks,
             current_chunk,

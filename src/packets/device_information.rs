@@ -23,7 +23,7 @@ pub struct DeviceInformation {
 
 impl DeviceInformation {
     /// Creates a new DeviceInformation packet.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments, reason = "Arguments mirror the packet fields")]
     pub fn new(
         dst_addr: u8,
         src_addr: u8,
@@ -39,7 +39,7 @@ impl DeviceInformation {
         }
         let mut s = String::new();
         s.push_str(device_name)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             dst_addr,
             src_addr,
@@ -126,7 +126,7 @@ impl CrsfPacket for DeviceInformation {
             .position(|&b| b == 0)
             .ok_or(CrsfParsingError::InvalidPayload)?;
         let s = core::str::from_utf8(&payload[..null_pos])
-            .map_err(|_| CrsfParsingError::InvalidPayload)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayload)?;
         let mut device_name = String::new();
         device_name
             .push_str(s)

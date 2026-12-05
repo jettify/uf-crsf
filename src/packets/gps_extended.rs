@@ -33,7 +33,7 @@ pub struct GpsExtended {
 }
 
 impl GpsExtended {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments, reason = "Arguments mirror the packet fields")]
     pub fn new(
         fix_type: u8,
         n_speed: i16,

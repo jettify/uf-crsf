@@ -60,7 +60,7 @@ impl PassthroughStatusText {
         let mut bytes = Vec::new();
         bytes
             .extend_from_slice(text)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             severity,
             text: bytes,
@@ -108,7 +108,7 @@ impl ArduPilotPassthrough {
         let mut items = Vec::new();
         items
             .extend_from_slice(packets)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self::Multi(items))
     }
 }
@@ -155,7 +155,7 @@ impl CrsfPacket for ArduPilotPassthrough {
                 {
                     packets
                         .push(PassthroughTelemetryPacket::read(item))
-                        .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+                        .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
                 }
                 Ok(Self::Multi(packets))
             }

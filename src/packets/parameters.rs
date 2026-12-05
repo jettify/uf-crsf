@@ -77,7 +77,7 @@ impl ParameterSettingsEntry {
         chunks_remaining: u8,
         data: &[u8],
     ) -> Result<Self, CrsfParsingError> {
-        let data = Vec::from_slice(data).map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+        let data = Vec::from_slice(data).map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             dst_addr,
             src_addr,
@@ -142,7 +142,7 @@ impl ParameterWrite {
         parameter_number: u8,
         data: &[u8],
     ) -> Result<Self, CrsfParsingError> {
-        let data = Vec::from_slice(data).map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+        let data = Vec::from_slice(data).map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             dst_addr,
             src_addr,

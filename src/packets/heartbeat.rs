@@ -28,7 +28,7 @@ impl CrsfPacket for Heartbeat {
             origin_address: i16::from_be_bytes(
                 data[0..2]
                     .try_into()
-                    .map_err(|_| CrsfParsingError::InvalidPayloadLength)?,
+                    .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?,
             ),
         })
     }

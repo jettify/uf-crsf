@@ -28,7 +28,7 @@ impl CommandString {
         let mut string = Vec::new();
         string
             .extend_from_slice(bytes)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self(string))
     }
 
@@ -125,7 +125,7 @@ impl ScreenPopup {
         let mut bytes = Vec::new();
         bytes
             .extend_from_slice(&buffer[..len])
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self(bytes))
     }
 

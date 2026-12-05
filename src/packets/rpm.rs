@@ -29,7 +29,7 @@ impl Rpm {
         for &rpm in rpm_values {
             values
                 .push(rpm)
-                .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+                .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         }
         Ok(Self {
             rpm_source_id,
@@ -83,7 +83,7 @@ impl CrsfPacket for Rpm {
             let rpm = (rpm << 8) >> 8;
             rpm_values
                 .push(rpm)
-                .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+                .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         }
 
         Ok(Self {

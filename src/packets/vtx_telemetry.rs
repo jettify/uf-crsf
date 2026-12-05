@@ -66,7 +66,7 @@ impl CrsfPacket for VtxTelemetry {
             frequency_mhz: u16::from_be_bytes(
                 data[2..4]
                     .try_into()
-                    .map_err(|_| CrsfParsingError::InvalidPayloadLength)?,
+                    .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?,
             ),
             pit_mode: (pit_byte & 0b1) != 0,
             pitmode_control: (pit_byte >> 1) & 0b11,

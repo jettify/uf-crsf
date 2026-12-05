@@ -24,7 +24,7 @@ impl FlightMode {
         }
         let mut s = String::new();
         s.push_str(flight_mode)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self { flight_mode: s })
     }
 
@@ -60,7 +60,7 @@ impl CrsfPacket for FlightMode {
     fn from_bytes(data: &[u8]) -> Result<Self, CrsfParsingError> {
         let null_pos = data.iter().position(|&b| b == 0).unwrap_or(data.len());
         let s = core::str::from_utf8(&data[..null_pos])
-            .map_err(|_| CrsfParsingError::InvalidPayload)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayload)?;
         let mut flight_mode = String::new();
         flight_mode
             .push_str(s)

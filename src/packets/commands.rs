@@ -225,7 +225,7 @@ impl CommandAck {
         }
         let mut info = Vec::new();
         info.extend_from_slice(information)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             command_id,
             sub_command_id,
@@ -519,7 +519,7 @@ impl<'a> TryFrom<&'a [u8]> for VtxCommand {
                 }
                 let freq_bytes: [u8; 2] = payload[0..2]
                     .try_into()
-                    .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+                    .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
                 let frequency = u16::from_be_bytes(freq_bytes);
                 if !(5000..=6000).contains(&frequency) {
                     return Err(CrsfParsingError::InvalidPayload);
@@ -699,7 +699,7 @@ impl<'a> TryFrom<&'a [u8]> for FlowControlCommand {
                 }
                 let max_interval_time_bytes: [u8; 2] = payload[1..3]
                     .try_into()
-                    .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+                    .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
                 Ok(FlowControlCommand::Subscribe {
                     frame_type: payload[0],
                     max_interval_time: u16::from_be_bytes(max_interval_time_bytes),

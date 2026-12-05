@@ -68,12 +68,12 @@ impl CrsfPacket for Battery {
             voltage: i16::from_be_bytes(
                 data[0..2]
                     .try_into()
-                    .map_err(|_| CrsfParsingError::InvalidPayloadLength)?,
+                    .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?,
             ),
             current: i16::from_be_bytes(
                 data[2..4]
                     .try_into()
-                    .map_err(|_| CrsfParsingError::InvalidPayloadLength)?,
+                    .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?,
             ),
             capacity_used: u32::from_be_bytes(capacity_bytes),
             remaining: data[7],

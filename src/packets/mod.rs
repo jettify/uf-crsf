@@ -170,7 +170,7 @@ pub enum Packet {
 impl Packet {
     pub fn parse(raw_packet: &RawCrsfPacket<'_>) -> Result<Packet, CrsfParsingError> {
         let packet_type = PacketType::try_from_primitive(raw_packet.raw_packet_type())
-            .map_err(|_| CrsfParsingError::UnexpectedPacketType(raw_packet.raw_packet_type()))?;
+            .map_err(|_error| CrsfParsingError::UnexpectedPacketType(raw_packet.raw_packet_type()))?;
 
         let data = raw_packet.payload();
         match packet_type {

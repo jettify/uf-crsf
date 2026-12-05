@@ -27,7 +27,7 @@ impl Temp {
         let mut temps = Vec::new();
         temps
             .extend_from_slice(temperatures)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             temp_source_id,
             temperatures: temps,
@@ -83,7 +83,7 @@ impl CrsfPacket for Temp {
             let temperature = i16::from_be_bytes(bytes);
             temperatures
                 .push(temperature)
-                .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+                .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         }
 
         Ok(Self {
