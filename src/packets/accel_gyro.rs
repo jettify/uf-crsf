@@ -25,7 +25,7 @@ pub struct AccelGyro {
 }
 
 impl AccelGyro {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments, reason = "Arguments mirror the packet fields")]
     pub fn new(
         sample_time: u32,
         gyro_x: i16,

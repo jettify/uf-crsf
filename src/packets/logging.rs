@@ -21,7 +21,7 @@ impl Logging {
         }
         let mut p = Vec::new();
         p.extend_from_slice(params)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             logtype,
             timestamp,

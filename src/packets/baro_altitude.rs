@@ -91,7 +91,7 @@ impl CrsfPacket for BaroAltitude {
             altitude_packed: u16::from_be_bytes(
                 data[0..2]
                     .try_into()
-                    .map_err(|_| CrsfParsingError::InvalidPayloadLength)?,
+                    .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?,
             ),
             vertical_speed_packed: data[2] as i8,
         })

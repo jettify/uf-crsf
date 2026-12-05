@@ -18,7 +18,10 @@ impl CrsfPacket for RcChannelsPacked {
     const PACKET_TYPE: PacketType = PacketType::RcChannelsPacked;
     const MIN_PAYLOAD_SIZE: usize = 16 * 11 / 8; // 16 channels, 11 bit each
 
-    #[allow(clippy::cast_possible_truncation)]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "Each cast retains the low byte of the packed bits"
+    )]
     fn to_bytes(&self, buffer: &mut [u8]) -> Result<usize, CrsfParsingError> {
         self.validate_buffer_size(buffer)?;
         let ch = &self.0;

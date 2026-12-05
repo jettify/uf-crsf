@@ -26,7 +26,7 @@ impl Voltages {
         let mut values = Vec::new();
         values
             .extend_from_slice(voltage_values)
-            .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+            .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         Ok(Self {
             voltage_source_id,
             voltage_values: values,
@@ -81,7 +81,7 @@ impl CrsfPacket for Voltages {
             let voltage = u16::from_be_bytes(bytes);
             voltage_values
                 .push(voltage)
-                .map_err(|_| CrsfParsingError::InvalidPayloadLength)?;
+                .map_err(|_error| CrsfParsingError::InvalidPayloadLength)?;
         }
 
         Ok(Self {

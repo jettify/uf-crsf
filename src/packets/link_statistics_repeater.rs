@@ -33,7 +33,7 @@ pub struct LinkStatisticsRepeater {
 }
 
 impl LinkStatisticsRepeater {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments, reason = "Arguments mirror the packet fields")]
     pub fn new(
         uplink_rssi_1: u8,
         uplink_rssi_2: u8,

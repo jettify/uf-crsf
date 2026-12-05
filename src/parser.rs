@@ -78,7 +78,8 @@ impl CrsfParser {
     /// partial frame and recovery bytes.
     pub fn next_packet(&mut self, input: &mut &[u8]) -> Option<Result<Packet, CrsfStreamError>> {
         self.next_raw_packet(input).map(|result| {
-            result.and_then(|raw| Packet::parse(&raw).map_err(CrsfStreamError::ParsingError))
+            let raw = result?;
+            Packet::parse(&raw).map_err(CrsfStreamError::ParsingError)
         })
     }
 
@@ -204,7 +205,8 @@ impl CrsfParser {
         let Some(&sync) = bytes.first() else {
             return Ok(FrameStatus::Incomplete(1));
         };
-        PacketAddress::try_from_primitive(sync).map_err(|_| CrsfStreamError::InvalidSync(sync))?;
+        PacketAddress::try_from_primitive(sync)
+            .map_err(|_error| CrsfStreamError::InvalidSync(sync))?;
 
         let Some(&length) = bytes.get(1) else {
             return Ok(FrameStatus::Incomplete(1));
