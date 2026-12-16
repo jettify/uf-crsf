@@ -13,6 +13,7 @@ mod battery;
 mod commands;
 mod device_information;
 mod device_ping;
+mod elrs_status;
 mod esp_now;
 mod flight_mode;
 mod game;
@@ -70,6 +71,7 @@ pub use commands::ScreenSelection;
 pub use commands::VtxCommand;
 pub use device_information::DeviceInformation;
 pub use device_ping::DevicePing;
+pub use elrs_status::ElrsStatus;
 pub use esp_now::EspNow;
 pub use flight_mode::FlightMode;
 pub use game::Game;
@@ -162,6 +164,7 @@ pub enum Packet {
     ParameterRead(ParameterRead),
     ParameterWrite(ParameterWrite),
     Game(Game),
+    ElrsStatus(ElrsStatus),
     NotImlemented(PacketType, usize),
     Commands(DirectCommands),
     Logging(Logging),
@@ -226,6 +229,7 @@ impl Packet {
                 Ok(Self::ParameterWrite(ParameterWrite::from_bytes(data)?))
             }
             Game::PACKET_TYPE => Ok(Self::Game(Game::from_bytes(data)?)),
+            ElrsStatus::PACKET_TYPE => Ok(Self::ElrsStatus(ElrsStatus::from_bytes(data)?)),
             DeviceInformation::PACKET_TYPE => Ok(Self::DeviceInformation(
                 DeviceInformation::from_bytes(data)?,
             )),
