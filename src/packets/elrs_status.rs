@@ -28,7 +28,14 @@ pub struct ElrsStatus {
     /// Lua warning flags (connected / model match / armed / error bits).
     pub flags: u8,
     /// Warning message, NUL-terminated on the wire.
-    pub msg: String<MAX_MSG_LEN>,
+    msg: String<MAX_MSG_LEN>,
+}
+
+impl ElrsStatus {
+    /// Returns the warning message as a string slice.
+    pub fn msg(&self) -> &str {
+        self.msg.as_str()
+    }
 }
 
 #[cfg(feature = "defmt")]
@@ -42,7 +49,7 @@ impl defmt::Format for ElrsStatus {
             self.pkts_bad,
             self.pkts_good,
             self.flags,
-            self.msg.as_str()
+            self.msg()
         )
     }
 }
@@ -118,7 +125,7 @@ mod tests {
                 assert_eq!(status.pkts_bad, 2);
                 assert_eq!(status.pkts_good, 1234);
                 assert_eq!(status.flags, 0x05); // CONNECTED | MODEL_MATCH
-                assert_eq!(status.msg.as_str(), "Model Mismatch");
+                assert_eq!(status.msg(), "Model Mismatch");
             }
             other => panic!("expected ElrsStatus, got {other:?}"),
         }
